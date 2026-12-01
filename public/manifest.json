@@ -4,14 +4,20 @@
   "description": "Connect surplus food from caterers, halls, and restaurants in Hyderabad with verified NGOs, orphanages, and shelters.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FFF8EE",
-  "theme_color": "#2E7D32",
+  "background_color": "#FAF8F4",
+  "theme_color": "#2D5A3D",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

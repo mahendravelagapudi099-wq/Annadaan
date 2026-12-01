@@ -37,6 +37,10 @@ export const metadata: Metadata = {
   description:
     "Connect surplus food from caterers, function halls, and restaurants in Hyderabad with verified NGOs, orphanages, and shelters.",
   manifest: "/manifest.json",
+  icons: {
+    icon: "/icon.png",
+    apple: "/apple-icon.png",
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",

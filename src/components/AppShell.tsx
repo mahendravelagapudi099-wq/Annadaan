@@ -79,9 +79,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-40 bg-[#FAF8F4]/95 dark:bg-[#111211]/95 border-b border-[#E6E3DC] dark:border-[#2A2D2A]">
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <Link href={currentUser ? roleHome : "/"} className="flex items-center gap-2.5">
-            <span className="h-9 w-9 rounded-xl bg-[#2D5A3D] text-[#FAF8F4] flex items-center justify-center font-semibold text-base">
-              अ
-            </span>
+            <img
+              src="/images/annadaan-logo.png"
+              alt="Annadaan logo"
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full object-cover border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white shrink-0"
+            />
             <div>
               <span className="font-semibold text-base text-[#1C1F1D] dark:text-[#F3F4F1] block leading-none">
                 {t.appName}
