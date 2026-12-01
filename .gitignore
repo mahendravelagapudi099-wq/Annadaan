@@ -21,6 +21,9 @@ npm-debug.log*
 .env
 .env*.local
 
+# netlify
+.netlify
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
