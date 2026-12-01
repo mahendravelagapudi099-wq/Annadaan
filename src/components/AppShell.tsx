@@ -80,11 +80,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <Link href={currentUser ? roleHome : "/"} className="flex items-center gap-2.5">
             <img
-              src="/images/annadaan-logo.png"
+              src="/images/logo-circle-transparent.webp"
               alt="Annadaan logo"
               width={40}
               height={40}
-              className="h-10 w-10 rounded-full object-cover border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white shrink-0"
+              className="h-10 w-10 rounded-full object-contain shrink-0"
             />
             <div>
               <span className="font-semibold text-base text-[#1C1F1D] dark:text-[#F3F4F1] block leading-none">

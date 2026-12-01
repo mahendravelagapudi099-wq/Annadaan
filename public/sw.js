@@ -1,8 +1,8 @@
-const CACHE_NAME = "annadaan-v3";
+const CACHE_NAME = "annadaan-v4";
 const SHELL_URLS = [
   "/",
   "/manifest.json",
-  "/images/annadaan-logo.png",
+  "/images/logo-circle-transparent.webp",
   "/images/annadaan-hero-light.jpg",
   "/images/annadaan-hero-dark.jpg",
   "/icons/icon-192.png",
