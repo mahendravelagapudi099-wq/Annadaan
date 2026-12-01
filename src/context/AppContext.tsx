@@ -153,6 +153,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
         const savedLocale = localStorage.getItem(STORAGE_KEY_LOCALE) as Locale | null;
         if (savedLocale && ["en", "te", "hi"].includes(savedLocale)) {
           setLocaleState(savedLocale);
+          document.documentElement.lang = savedLocale;
         }
         const savedDark = localStorage.getItem(STORAGE_KEY_DARK) === "true";
         setDarkMode(savedDark);
@@ -265,6 +266,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next);
     localStorage.setItem(STORAGE_KEY_LOCALE, next);
+    document.documentElement.lang = next;
   }, []);
 
   const toggleDarkMode = useCallback(() => {

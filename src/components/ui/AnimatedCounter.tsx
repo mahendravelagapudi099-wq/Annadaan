@@ -10,13 +10,27 @@ interface AnimatedCounterProps {
 
 export function AnimatedCounter({ value, suffix = "" }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement | null>(null);
-  const inView = useInView(ref, { once: true, margin: "-20px" });
-  const [display, setDisplay] = useState(0);
+  const inView = useInView(ref, { once: true, margin: "-24px" });
+  const [display, setDisplay] = useState(value);
+  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!inView || hasAnimated.current) {
+      setDisplay(value);
+      return;
+    }
+    hasAnimated.current = true;
+
+    const reduceMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion) {
+      setDisplay(value);
+      return;
+    }
+
     let frame = 0;
-    const totalFrames = 32;
+    const totalFrames = 28;
     const timer = setInterval(() => {
       frame += 1;
       const progress = Math.min(1, frame / totalFrames);
@@ -26,7 +40,7 @@ export function AnimatedCounter({ value, suffix = "" }: AnimatedCounterProps) {
         clearInterval(timer);
         setDisplay(value);
       }
-    }, 24);
+    }, 22);
     return () => clearInterval(timer);
   }, [inView, value]);
 

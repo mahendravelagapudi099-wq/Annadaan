@@ -12,13 +12,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#2D5A3D] hover:bg-[#234730] text-white focus-visible:ring-[#2D5A3D]",
+    "bg-[#1B5E20] hover:bg-[#2E7D32] text-white shadow-[0_2px_8px_rgba(27,94,32,0.18)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.985] focus-visible:ring-[#F59E0B]",
   secondary:
-    "bg-[#EDF3EE] hover:bg-[#E1ECE3] text-[#1F422B] border border-[#2D5A3D]/15 dark:bg-[#1C2A21] dark:text-[#CBE0D0] dark:border-[#2D5A3D]/40",
+    "bg-transparent hover:bg-[#1B5E20]/8 text-[#1B5E20] border border-[#1B5E20]/30 hover:border-[#1B5E20] dark:text-[#E5F2E6] dark:border-[#81C784]/45 dark:hover:bg-[#1D2B23] focus-visible:ring-[#F59E0B]",
   danger:
-    "bg-[#B91C1C] hover:bg-[#991B1B] text-white focus-visible:ring-[#B91C1C]",
+    "bg-[#B91C1C] hover:bg-[#991B1B] text-white focus-visible:ring-[#F59E0B]",
   ghost:
-    "bg-transparent hover:bg-[#1C1F1D]/5 dark:hover:bg-white/10 text-[#1C1F1D] dark:text-[#F3F4F1]",
+    "bg-transparent hover:bg-[#1F2937]/5 dark:hover:bg-white/10 text-[#1F2937] dark:text-[#F5F2EA] focus-visible:ring-[#F59E0B]",
 };
 
 export function Button({
@@ -31,13 +31,14 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const heightClass = size === "lg" ? "min-h-[52px] px-6 text-base" : "min-h-[48px] px-5 text-sm";
+  const heightClass =
+    size === "lg" ? "min-h-[52px] px-6 py-3 text-base" : "min-h-[48px] px-5 py-2.5 text-sm";
   const widthClass = fullWidth ? "w-full" : "";
 
   return (
     <button
       disabled={disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${heightClass} ${widthClass} ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-[12px] font-medium transition-[transform,background-color,border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-offset-[#14201A] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none cursor-pointer ${heightClass} ${widthClass} ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     >
       {loading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
