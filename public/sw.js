@@ -1,5 +1,13 @@
-const CACHE_NAME = "annadaan-v2";
-const SHELL_URLS = ["/", "/manifest.json", "/images/annadaan-logo.png", "/icons/icon-192.png", "/offline.html"];
+const CACHE_NAME = "annadaan-v3";
+const SHELL_URLS = [
+  "/",
+  "/manifest.json",
+  "/images/annadaan-logo.png",
+  "/images/annadaan-hero-light.jpg",
+  "/images/annadaan-hero-dark.jpg",
+  "/icons/icon-192.png",
+  "/offline.html",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

@@ -10,6 +10,7 @@ import { getTranslations } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { ThemedHeroBrand } from "@/components/ThemedHeroBrand";
 
 export default function LandingPage() {
   const router = useRouter();
@@ -104,13 +105,7 @@ export default function LandingPage() {
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6"
           >
-            <div className="overflow-hidden rounded-2xl border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white dark:bg-[#191B19] aspect-[16/10]">
-              <img
-                src="/images/hero-meal-sharing.jpg"
-                alt="Freshly cooked South Indian vegetarian food packed cleanly in stainless-steel vessels for Hyderabad community sharing"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <ThemedHeroBrand />
           </motion.div>
         </div>
       </section>
@@ -145,26 +140,35 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* How It Works — editorial rule-separated rows */}
+      {/* How It Works — editorial rule-separated rows + meal sharing photo */}
       <section className="max-w-5xl mx-auto w-full px-4 py-8">
         <h2 className="text-xl sm:text-2xl font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] mb-6">
           {t.howItWorksTitle}
         </h2>
-        <div className="divide-y divide-[#E6E3DC] dark:divide-[#2A2D2A] border-y border-[#E6E3DC] dark:border-[#2A2D2A]">
-          {[
-            { title: t.step1Title, desc: t.step1Desc },
-            { title: t.step2Title, desc: t.step2Desc },
-            { title: t.step3Title, desc: t.step3Desc },
-          ].map((step) => (
-            <div key={step.title} className="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
-              <h3 className="text-base font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] sm:w-64 shrink-0">
-                {step.title}
-              </h3>
-              <p className="text-sm text-[#5F6560] dark:text-[#9CA39D] leading-relaxed">
-                {step.desc}
-              </p>
-            </div>
-          ))}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 divide-y divide-[#E6E3DC] dark:divide-[#2A2D2A] border-y border-[#E6E3DC] dark:border-[#2A2D2A]">
+            {[
+              { title: t.step1Title, desc: t.step1Desc },
+              { title: t.step2Title, desc: t.step2Desc },
+              { title: t.step3Title, desc: t.step3Desc },
+            ].map((step) => (
+              <div key={step.title} className="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-6">
+                <h3 className="text-base font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] sm:w-52 shrink-0">
+                  {step.title}
+                </h3>
+                <p className="text-sm text-[#5F6560] dark:text-[#9CA39D] leading-relaxed">
+                  {step.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="lg:col-span-5 overflow-hidden rounded-2xl border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white dark:bg-[#191B19] aspect-[16/10]">
+            <img
+              src="/images/hero-meal-sharing.jpg"
+              alt="Freshly cooked South Indian vegetarian food packed cleanly in stainless-steel vessels for Hyderabad community sharing"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 

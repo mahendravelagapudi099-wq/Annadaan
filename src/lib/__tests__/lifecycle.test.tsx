@@ -9,6 +9,9 @@ import {
 import { mapDbDonation, mapDbNotification, mapDbProfile } from "@/lib/supabase/mappers";
 import { TRANSLATIONS } from "@/lib/i18n";
 import { ErrorBanner } from "@/components/ui/ErrorBanner";
+import { ToastProvider } from "@/components/ui/Toast";
+import { AppProvider, useApp } from "@/context/AppContext";
+import { ThemedHeroBrand } from "@/components/ThemedHeroBrand";
 import type { Donation, Profile } from "@/types/annadaan";
 
 const donorProfile: Profile = {
@@ -188,5 +191,39 @@ describe("i18n Status Labels & ErrorBanner", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Network timeout");
     fireEvent.click(screen.getByRole("button", { name: /retry/i }));
     expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("switches main page hero asset based on light/dark theme toggle", async () => {
+    localStorage.clear();
+    function ThemeHarness() {
+      const { darkMode, toggleDarkMode } = useApp();
+      return (
+        <div>
+          <button type="button" onClick={toggleDarkMode}>
+            {darkMode ? "dark" : "light"}
+          </button>
+          <ThemedHeroBrand />
+        </div>
+      );
+    }
+
+    render(
+      <ToastProvider>
+        <AppProvider>
+          <ThemeHarness />
+        </AppProvider>
+      </ToastProvider>
+    );
+
+    const imgsBefore = await screen.findAllByAltText("Annadaan — Save Food Share Food");
+    expect(imgsBefore[0]).toHaveAttribute("src", "/images/annadaan-hero-light.jpg");
+    expect(imgsBefore[0]).toHaveAttribute("aria-hidden", "false");
+    expect(imgsBefore[1]).toHaveAttribute("src", "/images/annadaan-hero-dark.jpg");
+    expect(imgsBefore[1]).toHaveAttribute("aria-hidden", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "light" }));
+    const imgsAfter = await screen.findAllByAltText("Annadaan — Save Food Share Food");
+    expect(imgsAfter[0]).toHaveAttribute("aria-hidden", "true");
+    expect(imgsAfter[1]).toHaveAttribute("aria-hidden", "false");
   });
 });
