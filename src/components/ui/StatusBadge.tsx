@@ -4,35 +4,35 @@ import type { DonationStatus } from "@/types/annadaan";
 const STATUS_STYLES: Record<DonationStatus, { label: string; classes: string }> = {
   posted: {
     label: "Posted",
-    classes: "bg-[#FEF3C7] text-[#B45309] border-[#F59E0B]/30 dark:bg-amber-950/60 dark:text-amber-300",
+    classes: "bg-[#FBF4EB] text-[#8A4F14] border-[#E8D5BD] dark:bg-[#292015] dark:text-[#E5B887] dark:border-[#4A3822]",
   },
   claimed: {
     label: "Claimed",
-    classes: "bg-blue-50 text-[#2563EB] border-blue-200 dark:bg-blue-950/60 dark:text-blue-300",
+    classes: "bg-[#EFF4FA] text-[#294E7A] border-[#D3DFEE] dark:bg-[#18222E] dark:text-[#A4C2E6] dark:border-[#2B3D52]",
   },
   volunteer_assigned: {
     label: "Volunteer Assigned",
-    classes: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300",
+    classes: "bg-[#F3F2F8] text-[#453E73] border-[#DDD9EC] dark:bg-[#211E30] dark:text-[#C0B9E3] dark:border-[#373252]",
   },
   picked_up: {
     label: "Picked Up",
-    classes: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300",
+    classes: "bg-[#EDF3EE] text-[#234730] border-[#CEE0D2] dark:bg-[#1A291F] dark:text-[#A7CBB1] dark:border-[#2B4534]",
   },
   delivered: {
     label: "Delivered",
-    classes: "bg-[#E8F5E9] text-[#2E7D32] border-[#2E7D32]/30 dark:bg-emerald-950/60 dark:text-emerald-300",
+    classes: "bg-[#EDF3EE] text-[#234730] border-[#CEE0D2] dark:bg-[#1A291F] dark:text-[#A7CBB1] dark:border-[#2B4534]",
   },
   completed: {
     label: "Completed",
-    classes: "bg-emerald-100 text-[#16A34A] border-emerald-300 dark:bg-emerald-900/60 dark:text-emerald-200",
+    classes: "bg-[#2D5A3D] text-white border-[#2D5A3D] dark:bg-[#2D5A3D] dark:text-[#FAF8F4]",
   },
   expired: {
     label: "Expired",
-    classes: "bg-red-50 text-[#DC2626] border-red-200 dark:bg-red-950/60 dark:text-red-300",
+    classes: "bg-[#FDF1F1] text-[#991B1B] border-[#F2D0D0] dark:bg-[#2E1919] dark:text-[#E6A3A3] dark:border-[#4F2929]",
   },
   cancelled: {
     label: "Cancelled",
-    classes: "bg-gray-100 text-[#6B7280] border-gray-200 dark:bg-gray-800 dark:text-gray-400",
+    classes: "bg-[#F3F2EE] text-[#5F6560] border-[#E6E3DC] dark:bg-[#232523] dark:text-[#9CA39D] dark:border-[#343834]",
   },
 };
 
@@ -40,7 +40,7 @@ export function StatusBadge({ status }: { status: DonationStatus }) {
   const style = STATUS_STYLES[status] ?? STATUS_STYLES.posted;
   return (
     <span
-      className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold border ${style.classes}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${style.classes}`}
     >
       {style.label}
     </span>

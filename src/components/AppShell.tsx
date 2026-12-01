@@ -74,19 +74,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       : [];
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF8EE] dark:bg-gray-950 text-[#1F2937] dark:text-gray-100">
-      {/* Desktop & Mobile Header */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-[#E5E7EB] dark:border-gray-800">
-        <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F4] dark:bg-[#111211] text-[#1C1F1D] dark:text-[#F3F4F1]">
+      {/* Header */}
+      <header className="sticky top-0 z-40 bg-[#FAF8F4]/95 dark:bg-[#111211]/95 border-b border-[#E6E3DC] dark:border-[#2A2D2A]">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
           <Link href={currentUser ? roleHome : "/"} className="flex items-center gap-2.5">
-            <span className="h-9 w-9 rounded-xl bg-[#2E7D32] text-white flex items-center justify-center font-bold text-lg shadow-sm">
+            <span className="h-9 w-9 rounded-xl bg-[#2D5A3D] text-[#FAF8F4] flex items-center justify-center font-semibold text-base">
               अ
             </span>
             <div>
-              <span className="font-bold text-lg text-[#2E7D32] dark:text-emerald-400 block leading-none">
+              <span className="font-semibold text-base text-[#1C1F1D] dark:text-[#F3F4F1] block leading-none">
                 {t.appName}
               </span>
-              <span className="text-[11px] text-[#6B7280] dark:text-gray-400">
+              <span className="text-[11px] text-[#5F6560] dark:text-[#9CA39D]">
                 Hyderabad
               </span>
             </div>
@@ -102,16 +102,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-semibold transition-colors ${
+                    className={`relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[#E8F5E9] text-[#2E7D32] dark:bg-emerald-950 dark:text-emerald-300"
-                        : "text-[#6B7280] hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
+                        ? "bg-[#EDF3EE] text-[#1F422B] dark:bg-[#1C2A21] dark:text-[#CBE0D0]"
+                        : "text-[#5F6560] hover:bg-[#1C1F1D]/5 dark:text-[#9CA39D] dark:hover:bg-white/5"
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
                     <span>{item.label}</span>
                     {item.badge ? (
-                      <span className="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-[#DC2626] text-white font-bold">
+                      <span className="ml-1 px-1.5 py-0.5 text-[10px] rounded-full bg-[#B91C1C] text-white font-semibold tabular-nums">
                         {item.badge}
                       </span>
                     ) : null}
@@ -127,9 +127,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleDarkMode}
               aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
-              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 text-[#1F2937] dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-800 cursor-pointer"
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white dark:bg-[#191B19] text-[#1C1F1D] dark:text-[#F3F4F1] hover:bg-[#F3F2EE] dark:hover:bg-[#232523] cursor-pointer"
             >
-              {darkMode ? <Sun className="h-4 w-4 text-[#F59E0B]" /> : <Moon className="h-4 w-4" />}
+              {darkMode ? <Sun className="h-4 w-4 text-[#D99B52]" /> : <Moon className="h-4 w-4" />}
             </button>
           </div>
         </div>
@@ -144,7 +144,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {currentUser && navItems.length > 0 && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-gray-900 border-t border-[#E5E7EB] dark:border-gray-800 px-2 py-1 flex items-center justify-around"
+          className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white dark:bg-[#191B19] border-t border-[#E6E3DC] dark:border-[#2A2D2A] px-2 py-1 flex items-center justify-around"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -153,16 +153,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[56px] px-2 py-1 rounded-xl text-[11px] font-semibold ${
+                className={`relative flex flex-col items-center justify-center min-h-[48px] min-w-[56px] px-2 py-1 rounded-xl text-[11px] font-medium ${
                   active
-                    ? "text-[#2E7D32] dark:text-emerald-400"
-                    : "text-[#6B7280] dark:text-gray-400"
+                    ? "text-[#2D5A3D] dark:text-[#86B896]"
+                    : "text-[#5F6560] dark:text-[#9CA39D]"
                 }`}
               >
                 <Icon className="h-5 w-5 mb-0.5" aria-hidden="true" />
                 <span>{item.label}</span>
                 {item.badge ? (
-                  <span className="absolute top-1 right-2 h-4 min-w-[16px] px-1 rounded-full bg-[#DC2626] text-white text-[10px] font-bold flex items-center justify-center">
+                  <span className="absolute top-1 right-2 h-4 min-w-[16px] px-1 rounded-full bg-[#B91C1C] text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
                     {item.badge}
                   </span>
                 ) : null}

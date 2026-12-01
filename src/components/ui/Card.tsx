@@ -13,7 +13,7 @@ const PADDING_MAP = {
 export function Card({ padding = "md", className = "", children, ...props }: CardProps) {
   return (
     <div
-      className={`rounded-2xl bg-white dark:bg-gray-900 border border-[#E5E7EB] dark:border-gray-800 shadow-[0_4px_20px_rgba(31,41,55,0.05)] ${PADDING_MAP[padding]} ${className}`}
+      className={`rounded-2xl bg-white dark:bg-[#191B19] border border-[#E6E3DC] dark:border-[#2A2D2A] shadow-[0_1px_3px_rgba(28,31,29,0.04)] ${PADDING_MAP[padding]} ${className}`}
       {...props}
     >
       {children}

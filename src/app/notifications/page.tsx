@@ -22,8 +22,8 @@ export default function NotificationsPage() {
     <div className="max-w-2xl mx-auto px-4 py-6 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold">{t.notificationsTitle}</h1>
-          <p className="text-xs text-[#6B7280]">{unread} unread</p>
+          <h1 className="text-2xl font-semibold">{t.notificationsTitle}</h1>
+          <p className="text-xs text-[#5F6560] dark:text-[#9CA39D] tabular-nums">{unread} unread</p>
         </div>
         {unread > 0 && (
           <Button variant="secondary" onClick={markAllNotificationsRead}>
@@ -46,19 +46,22 @@ export default function NotificationsPage() {
               <Card
                 padding="sm"
                 className={`transition-colors ${
-                  !n.isRead ? "border-l-4 border-l-[#2E7D32] bg-[#E8F5E9]/30 dark:bg-emerald-950/20" : ""
+                  !n.isRead ? "bg-[#EDF3EE]/60 dark:bg-[#1C2A21]/60 border-[#2D5A3D]/25" : ""
                 }`}
               >
-                <div className="flex items-start justify-between gap-2">
+                <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-sm font-bold">{n.title}</p>
-                    <p className="text-xs text-[#6B7280] dark:text-gray-300 mt-0.5">{n.body}</p>
+                    <p className="text-sm font-semibold">{n.title}</p>
+                    <p className="text-xs text-[#5F6560] dark:text-[#9CA39D] mt-0.5">{n.body}</p>
                   </div>
                   {!n.isRead && (
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#2E7D32] shrink-0 mt-1.5" />
+                    <span
+                      className="h-2 w-2 rounded-full bg-[#2D5A3D] dark:bg-[#86B896] shrink-0 mt-1.5"
+                      aria-label="Unread"
+                    />
                   )}
                 </div>
-                <p className="text-[11px] text-[#6B7280] mt-2">
+                <p className="text-[11px] text-[#5F6560] dark:text-[#9CA39D] mt-2 tabular-nums">
                   {new Date(n.createdAt).toLocaleString()}
                 </p>
               </Card>
