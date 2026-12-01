@@ -28,6 +28,7 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
   const listRef = useRef<HTMLOListElement | null>(null);
   const stepRefs = useRef<(HTMLLIElement | null)[]>([]);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const manualLockUntilRef = useRef(0);
 
   const steps = [
     { number: "01", title: t.step1Title, desc: t.step1Desc },
@@ -69,6 +70,7 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
 
     const io = new IntersectionObserver(
       (entries) => {
+        if (Date.now() < manualLockUntilRef.current) return;
         for (const entry of entries) {
           if (entry.isIntersecting) {
             const idx = Number((entry.target as HTMLElement).dataset.stepIndex ?? 0);
@@ -292,6 +294,7 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
                       <button
                         type="button"
                         onClick={() => {
+                          manualLockUntilRef.current = Date.now() + 750;
                           setActiveStep(index);
                           stepRefs.current[index]?.scrollIntoView({
                             behavior: "smooth",

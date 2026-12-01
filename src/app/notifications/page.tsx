@@ -35,6 +35,7 @@ export default function NotificationsPage() {
         )}
       </div>
 
+      <h2 className="sr-only">{t.notificationsTitle} list</h2>
       {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
 
       {loading ? (

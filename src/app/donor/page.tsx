@@ -109,6 +109,9 @@ export default function DonorDashboardPage() {
       {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
 
       {/* List */}
+      <h2 className="sr-only">
+        {tab === "active" ? t.activeTab : t.pastTab} donations
+      </h2>
       {loading ? (
         <div className="space-y-3">
           <DonationCardSkeleton />
