@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React from "react";
 import Link from "next/link";
@@ -48,26 +48,26 @@ export default function ImpactPage() {
 
       <div className="grid grid-cols-3 gap-3">
         <Card padding="sm" className="text-center">
-          <Utensils className="h-5 w-5 text-[#2E7D32] mx-auto mb-1" />
-          <p className="text-2xl font-extrabold">{totalMeals}</p>
-          <p className="text-xs text-[#6B7280]">Meals</p>
+          <Utensils className="h-5 w-5 text-[#2D5A3D] mx-auto mb-1" />
+          <p className="text-2xl font-bold tabular-nums">{totalMeals}</p>
+          <p className="text-xs text-[#5F6560]">Meals</p>
         </Card>
         <Card padding="sm" className="text-center">
-          <Scale className="h-5 w-5 text-[#F59E0B] mx-auto mb-1" />
-          <p className="text-2xl font-extrabold">{totalKg}</p>
-          <p className="text-xs text-[#6B7280]">Kg Saved</p>
+          <Scale className="h-5 w-5 text-[#B4691E] mx-auto mb-1" />
+          <p className="text-2xl font-bold tabular-nums">{totalKg}</p>
+          <p className="text-xs text-[#5F6560]">Kg Saved</p>
         </Card>
         <Card padding="sm" className="text-center">
-          <Calendar className="h-5 w-5 text-[#2563EB] mx-auto mb-1" />
-          <p className="text-2xl font-extrabold">{userDonations.length}</p>
-          <p className="text-xs text-[#6B7280]">Events</p>
+          <Calendar className="h-5 w-5 text-[#294E7A] mx-auto mb-1" />
+          <p className="text-2xl font-bold tabular-nums">{userDonations.length}</p>
+          <p className="text-xs text-[#5F6560]">Events</p>
         </Card>
       </div>
 
       {/* Simple Monthly Bar Chart */}
       <Card>
         <div className="flex items-center gap-2 mb-4">
-          <BarChart3 className="h-5 w-5 text-[#2E7D32]" />
+          <BarChart3 className="h-5 w-5 text-[#2D5A3D]" />
           <h2 className="text-base font-bold">Meals Saved by Month</h2>
         </div>
         <div className="flex items-end gap-4 h-40 pt-4">
@@ -77,10 +77,10 @@ export default function ImpactPage() {
               <div key={String(month)} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
                 <span className="text-xs font-bold">{val}</span>
                 <div
-                  className="w-full max-w-[56px] rounded-t-xl bg-[#2E7D32] transition-all"
+                  className="w-full max-w-[56px] rounded-t-xl bg-[#2D5A3D] transition-all"
                   style={{ height: `${pct}%` }}
                 />
-                <span className="text-xs text-[#6B7280] font-medium">{month}</span>
+                <span className="text-xs text-[#5F6560] font-medium">{month}</span>
               </div>
             );
           })}
@@ -99,7 +99,7 @@ export default function ImpactPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead>
-                <tr className="border-b border-[#E5E7EB] dark:border-gray-800 text-xs text-[#6B7280]">
+                <tr className="border-b border-[#E6E3DC] dark:border-gray-800 text-xs text-[#5F6560]">
                   <th className="py-2 pr-3">Event</th>
                   <th className="py-2 pr-3">Area</th>
                   <th className="py-2 pr-3">Meals</th>
@@ -110,14 +110,14 @@ export default function ImpactPage() {
                 {userDonations.map((d) => (
                   <tr
                     key={d.id}
-                    className="border-b border-[#E5E7EB]/60 dark:border-gray-800/60 last:border-0"
+                    className="border-b border-[#E6E3DC]/60 dark:border-gray-800/60 last:border-0"
                   >
                     <td className="py-3 pr-3 font-semibold">
-                      <Link href={`/donations/${d.id}`} className="hover:text-[#2E7D32]">
+                      <Link href={`/donations/${d.id}`} className="hover:text-[#2D5A3D]">
                         {d.eventName}
                       </Link>
                     </td>
-                    <td className="py-3 pr-3 text-[#6B7280]">{d.area}</td>
+                    <td className="py-3 pr-3 text-[#5F6560]">{d.area}</td>
                     <td className="py-3 pr-3">{d.peopleFed ?? d.approxMeals}</td>
                     <td className="py-3">
                       <StatusBadge status={d.status} />

@@ -49,7 +49,7 @@ export default function ActivePickupPage() {
         <button
           type="button"
           onClick={() => router.push("/volunteer")}
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#6B7280] cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#5F6560] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Pickups
@@ -62,14 +62,14 @@ export default function ActivePickupPage() {
         currentStep={currentStep}
       />
 
-      <div className="rounded-xl bg-[#FEF3C7] dark:bg-amber-950/50 border border-[#F59E0B]/40 px-4 py-3 flex items-start gap-2.5 text-xs text-[#92400E] dark:text-amber-200">
+      <div className="rounded-xl bg-[#FBF4EB] dark:bg-amber-950/50 border border-[#B4691E]/40 px-4 py-3 flex items-start gap-2.5 text-xs text-[#8A4F14] dark:text-amber-200">
         <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" />
         <span>{t.safetyNoticeBanner}</span>
       </div>
 
       <Card className="space-y-4">
         <h1 className="text-xl font-bold">{donation.eventName}</h1>
-        <div className="text-sm space-y-1 text-[#6B7280] dark:text-gray-300">
+        <div className="text-sm space-y-1 text-[#5F6560] dark:text-gray-300">
           <p>
             <strong>Pickup:</strong> {donation.address}, {donation.area} ({donation.donorPhone})
           </p>
@@ -98,27 +98,27 @@ export default function ActivePickupPage() {
         {donation.status === "volunteer_assigned" && navigatedPickup && (
           <div className="space-y-4 pt-2">
             <p className="text-sm font-bold">2. Confirm Food Quality</p>
-            <label className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5 cursor-pointer">
+            <label className="flex items-center gap-3 rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={checkCovered}
                 onChange={(e) => setCheckCovered(e.target.checked)}
-                className="h-5 w-5 accent-[#2E7D32]"
+                className="h-5 w-5 accent-[#2D5A3D]"
               />
               <span className="text-sm">Containers are sealed &amp; covered</span>
             </label>
-            <label className="flex items-center gap-3 rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5 cursor-pointer">
+            <label className="flex items-center gap-3 rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5 cursor-pointer">
               <input
                 type="checkbox"
                 checked={checkFresh}
                 onChange={(e) => setCheckFresh(e.target.checked)}
-                className="h-5 w-5 accent-[#2E7D32]"
+                className="h-5 w-5 accent-[#2D5A3D]"
               />
               <span className="text-sm">Food smells fresh with no visible spoilage</span>
             </label>
 
-            <label className="flex items-center gap-2 rounded-xl border border-dashed border-[#E5E7EB] dark:border-gray-700 p-3.5 text-sm text-[#6B7280] cursor-pointer">
-              <Camera className="h-4 w-4 text-[#2E7D32]" />
+            <label className="flex items-center gap-2 rounded-xl border border-dashed border-[#E6E3DC] dark:border-gray-700 p-3.5 text-sm text-[#5F6560] cursor-pointer">
+              <Camera className="h-4 w-4 text-[#2D5A3D]" />
               <span>{photoName ? `Photo attached: ${photoName}` : "Add optional pickup photo"}</span>
               <input
                 type="file"
@@ -172,7 +172,7 @@ export default function ActivePickupPage() {
         )}
 
         {["delivered", "completed"].includes(donation.status) && (
-          <div className="rounded-xl bg-[#E8F5E9] dark:bg-emerald-950/50 p-4 text-center text-sm font-semibold text-[#1B5E20] dark:text-emerald-200">
+          <div className="rounded-xl bg-[#EDF3EE] dark:bg-emerald-950/50 p-4 text-center text-sm font-semibold text-[#1F422B] dark:text-emerald-200">
             Delivery complete! Thank you for serving Hyderabad.
           </div>
         )}

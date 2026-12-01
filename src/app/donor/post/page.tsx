@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -142,7 +142,7 @@ export default function PostDonationPage() {
           type="button"
           onClick={() => router.back()}
           aria-label="Go back"
-          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer"
+          className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-900 cursor-pointer"
         >
           <ArrowLeft className="h-5 w-5" />
         </button>
@@ -152,7 +152,7 @@ export default function PostDonationPage() {
       <StepProgress steps={["Event", "Food", "Safety", "Review"]} currentStep={step} />
 
       {/* Food Safety Notice */}
-      <div className="rounded-xl bg-[#FEF3C7] dark:bg-amber-950/50 border border-[#F59E0B]/40 px-4 py-3 flex items-start gap-2.5 text-xs text-[#92400E] dark:text-amber-200">
+      <div className="rounded-xl bg-[#FBF4EB] dark:bg-amber-950/50 border border-[#B4691E]/40 px-4 py-3 flex items-start gap-2.5 text-xs text-[#8A4F14] dark:text-amber-200">
         <ShieldAlert className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
         <span>{t.safetyNoticeBanner}</span>
       </div>
@@ -160,7 +160,7 @@ export default function PostDonationPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 px-4 py-3 text-sm text-[#DC2626]"
+          className="rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 px-4 py-3 text-sm text-[#991B1B]"
         >
           {error}
         </div>
@@ -177,7 +177,7 @@ export default function PostDonationPage() {
                 id="ev-type"
                 value={eventType}
                 onChange={(e) => setEventType(e.target.value as EventType)}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
               >
                 <option value="wedding">Wedding / Function</option>
                 <option value="party">Birthday / Party</option>
@@ -196,7 +196,7 @@ export default function PostDonationPage() {
                 value={eventName}
                 onChange={(e) => setEventName(e.target.value)}
                 placeholder="e.g. Sharma Wedding Reception"
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               />
             </div>
 
@@ -213,7 +213,7 @@ export default function PostDonationPage() {
                     setArea(a);
                     if (HYDERABAD_AREAS[a]) setPin(HYDERABAD_AREAS[a]);
                   }}
-                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                  className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
                 >
                   {Object.keys(HYDERABAD_AREAS).map((a) => (
                     <option key={a} value={a}>
@@ -230,7 +230,7 @@ export default function PostDonationPage() {
                   id="ev-contact"
                   value={contactPerson}
                   onChange={(e) => setContactPerson(e.target.value)}
-                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                  className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
                 />
               </div>
             </div>
@@ -244,12 +244,12 @@ export default function PostDonationPage() {
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
                 placeholder="Hall name, road, landmark"
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               />
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[#6B7280] mb-1.5">
+              <span className="block text-xs font-semibold text-[#5F6560] mb-1.5">
                 Pin pickup location on Hyderabad map
               </span>
               <MapView center={pin} interactivePin onPinChange={setPin} heightClass="h-48" />
@@ -263,16 +263,16 @@ export default function PostDonationPage() {
               {items.map((item, idx) => (
                 <div
                   key={item.id}
-                  className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5 space-y-3"
+                  className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5 space-y-3"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-[#6B7280]">Item #{idx + 1}</span>
+                    <span className="text-xs font-bold text-[#5F6560]">Item #{idx + 1}</span>
                     {items.length > 1 && (
                       <button
                         type="button"
                         onClick={() => setItems((prev) => prev.filter((x) => x.id !== item.id))}
                         aria-label="Remove item"
-                        className="text-[#DC2626] p-1 cursor-pointer"
+                        className="text-[#991B1B] p-1 cursor-pointer"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -287,7 +287,7 @@ export default function PostDonationPage() {
                     }
                     placeholder="e.g. Veg Biryani, Dal, Roti"
                     aria-label={`Item ${idx + 1} name`}
-                    className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                    className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
                   />
                   <div className="grid grid-cols-3 gap-2">
                     <select
@@ -300,7 +300,7 @@ export default function PostDonationPage() {
                           )
                         )
                       }
-                      className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-2 min-h-[48px] text-sm"
+                      className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-2 min-h-[48px] text-sm"
                     >
                       <option value="veg">Veg</option>
                       <option value="non_veg">Non-Veg</option>
@@ -317,7 +317,7 @@ export default function PostDonationPage() {
                           )
                         )
                       }
-                      className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px] text-sm"
+                      className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px] text-sm"
                     />
                     <select
                       value={item.unit}
@@ -329,7 +329,7 @@ export default function PostDonationPage() {
                           )
                         )
                       }
-                      className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-2 min-h-[48px] text-sm"
+                      className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-2 min-h-[48px] text-sm"
                     >
                       <option value="plates">Plates</option>
                       <option value="kg">Kg</option>
@@ -361,11 +361,11 @@ export default function PostDonationPage() {
               Add Another Food Item
             </Button>
 
-            <div className="rounded-xl bg-[#E8F5E9] dark:bg-emerald-950/60 p-4 flex items-center justify-between">
-              <span className="text-sm font-semibold text-[#1B5E20] dark:text-emerald-200">
+            <div className="rounded-xl bg-[#EDF3EE] dark:bg-emerald-950/60 p-4 flex items-center justify-between">
+              <span className="text-sm font-semibold text-[#1F422B] dark:text-emerald-200">
                 Estimated Total
               </span>
-              <span className="text-lg font-extrabold text-[#2E7D32] dark:text-emerald-300">
+              <span className="text-lg font-bold tabular-nums text-[#2D5A3D] dark:text-emerald-300">
                 ~{approxMeals} meals ({approxKg} kg)
               </span>
             </div>
@@ -390,7 +390,7 @@ export default function PostDonationPage() {
                     )
                   );
                 }}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               />
             </div>
 
@@ -403,11 +403,11 @@ export default function PostDonationPage() {
                 type="datetime-local"
                 value={safeUntil}
                 onChange={(e) => setSafeUntil(e.target.value)}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               />
             </div>
 
-            <div className="flex items-center justify-between rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5">
+            <div className="flex items-center justify-between rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5">
               <span className="text-sm font-semibold">Packaging / Containers Available?</span>
               <div className="flex gap-2">
                 {[true, false].map((val) => (
@@ -417,8 +417,8 @@ export default function PostDonationPage() {
                     onClick={() => setPackagingAvailable(val)}
                     className={`min-h-[44px] px-4 rounded-xl text-sm font-bold cursor-pointer ${
                       packagingAvailable === val
-                        ? "bg-[#2E7D32] text-white"
-                        : "bg-gray-100 dark:bg-gray-800 text-[#6B7280]"
+                        ? "bg-[#2D5A3D] text-white"
+                        : "bg-gray-100 dark:bg-gray-800 text-[#5F6560]"
                     }`}
                   >
                     {val ? "Yes" : "No"}
@@ -427,12 +427,12 @@ export default function PostDonationPage() {
               </div>
             </div>
 
-            <label className="flex items-start gap-3 rounded-xl border border-[#2E7D32]/30 bg-[#E8F5E9]/40 dark:bg-emerald-950/30 p-4 cursor-pointer">
+            <label className="flex items-start gap-3 rounded-xl border border-[#2D5A3D]/30 bg-[#EDF3EE]/40 dark:bg-emerald-950/30 p-4 cursor-pointer">
               <input
                 type="checkbox"
                 checked={freshnessConfirmed}
                 onChange={(e) => setFreshnessConfirmed(e.target.checked)}
-                className="mt-1 h-5 w-5 accent-[#2E7D32]"
+                className="mt-1 h-5 w-5 accent-[#2D5A3D]"
               />
               <span className="text-sm font-medium">
                 I confirm this food is freshly cooked, hygienically covered, and untouched by guests.
@@ -466,7 +466,7 @@ export default function PostDonationPage() {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#E5E7EB] dark:border-gray-800">
+        <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#E6E3DC] dark:border-gray-800">
           {step > 0 ? (
             <Button type="button" variant="secondary" onClick={() => setStep((s) => s - 1)}>
               Back

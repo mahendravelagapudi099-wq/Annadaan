@@ -35,7 +35,7 @@ export default function ConfirmDeliveryPage() {
     <div className="max-w-lg mx-auto px-4 py-8">
       <Card>
         <h1 className="text-xl font-bold mb-1">Confirm Food Receipt</h1>
-        <p className="text-sm text-[#6B7280] mb-5">{donation.eventName}</p>
+        <p className="text-sm text-[#5F6560] mb-5">{donation.eventName}</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
@@ -48,7 +48,7 @@ export default function ConfirmDeliveryPage() {
               min={1}
               value={peopleFed}
               onChange={(e) => setPeopleFed(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               required
             />
           </div>
@@ -62,11 +62,11 @@ export default function ConfirmDeliveryPage() {
                   type="button"
                   onClick={() => setRating(star)}
                   aria-label={`Rate ${star} stars`}
-                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E5E7EB] dark:border-gray-700 cursor-pointer"
+                  className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[#E6E3DC] dark:border-gray-700 cursor-pointer"
                 >
                   <Star
                     className={`h-5 w-5 ${
-                      star <= rating ? "fill-[#F59E0B] text-[#F59E0B]" : "text-gray-300"
+                      star <= rating ? "fill-[#B4691E] text-[#B4691E]" : "text-gray-300"
                     }`}
                   />
                 </button>
@@ -84,7 +84,7 @@ export default function ConfirmDeliveryPage() {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="Share how the food quality and pickup went..."
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 p-3"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 p-3"
             />
           </div>
 

@@ -18,16 +18,16 @@ export function PendingVerificationGate() {
 
   return (
     <div className="max-w-lg mx-auto px-4 py-10">
-      <Card className="text-center space-y-4 border-[#F59E0B]/40">
-        <div className="mx-auto h-14 w-14 rounded-full bg-[#FEF3C7] text-[#D97706] flex items-center justify-center">
+      <Card className="text-center space-y-4 border-[#E8D5BD] dark:border-[#4A3822]">
+        <div className="mx-auto h-14 w-14 rounded-full bg-[#FBF4EB] text-[#8A4F14] dark:bg-[#292015] dark:text-[#E5B887] flex items-center justify-center">
           <ShieldAlert className="h-7 w-7" aria-hidden="true" />
         </div>
-        <h1 className="text-xl font-bold text-[#1F2937] dark:text-white">
+        <h1 className="text-xl font-semibold text-[#1C1F1D] dark:text-[#F3F4F1]">
           {currentUser.verificationStatus === "rejected"
             ? "Verification Not Approved"
             : t.pendingVerificationTitle}
         </h1>
-        <p className="text-sm text-[#6B7280] dark:text-gray-300">
+        <p className="text-sm text-[#5F6560] dark:text-[#9CA39D]">
           {currentUser.verificationStatus === "rejected"
             ? currentUser.rejectionReason || "Please update your profile details and contact support."
             : t.pendingVerificationDesc}

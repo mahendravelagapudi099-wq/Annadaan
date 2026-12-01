@@ -72,7 +72,7 @@ export default function DonationDetailPage() {
         <button
           type="button"
           onClick={() => router.back()}
-          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#6B7280] hover:text-[#1F2937] cursor-pointer"
+          className="min-h-[44px] inline-flex items-center gap-1.5 text-sm font-semibold text-[#5F6560] hover:text-[#1C1F1D] cursor-pointer"
         >
           <ArrowLeft className="h-4 w-4" />
           Back
@@ -93,7 +93,7 @@ export default function DonationDetailPage() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-2xl font-bold">{donation.eventName}</h1>
-            <p className="text-sm text-[#6B7280] dark:text-gray-400">
+            <p className="text-sm text-[#5F6560] dark:text-gray-400">
               {donation.donorOrgName} • {donation.area}
             </p>
           </div>
@@ -104,8 +104,8 @@ export default function DonationDetailPage() {
         </div>
 
         {/* Items */}
-        <div className="rounded-xl bg-[#FFF8EE] dark:bg-gray-800/60 p-4 space-y-2">
-          <div className="flex items-center justify-between text-xs font-bold text-[#6B7280]">
+        <div className="rounded-xl bg-[#FAF8F4] dark:bg-gray-800/60 p-4 space-y-2">
+          <div className="flex items-center justify-between text-xs font-bold text-[#5F6560]">
             <span>FOOD ITEMS</span>
             <span>
               ~{donation.approxMeals} meals ({donation.approxKg} kg)
@@ -116,7 +116,7 @@ export default function DonationDetailPage() {
               <li key={item.id} className="flex items-center justify-between">
                 <span className="font-medium">
                   {item.name}{" "}
-                  <span className="text-xs text-[#6B7280]">
+                  <span className="text-xs text-[#5F6560]">
                     ({item.diet === "veg" ? "Veg" : "Non-Veg"})
                   </span>
                 </span>
@@ -130,19 +130,19 @@ export default function DonationDetailPage() {
 
         {/* Contacts (Privacy Masked before claim) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-          <div className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5">
-            <p className="text-xs font-bold text-[#6B7280] mb-1">DONOR CONTACT</p>
+          <div className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5">
+            <p className="text-xs font-bold text-[#5F6560] mb-1">DONOR CONTACT</p>
             <p className="font-semibold">{donation.contactPerson}</p>
-            <p className="flex items-center gap-1.5 text-xs mt-1 text-[#2E7D32] dark:text-emerald-400">
+            <p className="flex items-center gap-1.5 text-xs mt-1 text-[#2D5A3D] dark:text-emerald-400">
               {showPhone ? <Phone className="h-3.5 w-3.5" /> : <Lock className="h-3.5 w-3.5" />}
               <span>{showPhone ? donation.donorPhone : maskPhone(donation.donorPhone)}</span>
             </p>
           </div>
 
-          <div className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5">
-            <p className="text-xs font-bold text-[#6B7280] mb-1">PICKUP ADDRESS</p>
+          <div className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5">
+            <p className="text-xs font-bold text-[#5F6560] mb-1">PICKUP ADDRESS</p>
             <p className="flex items-start gap-1.5 font-medium">
-              <MapPin className="h-4 w-4 text-[#2E7D32] shrink-0 mt-0.5" />
+              <MapPin className="h-4 w-4 text-[#2D5A3D] shrink-0 mt-0.5" />
               <span>
                 {donation.address}, {donation.area}
               </span>
@@ -238,15 +238,15 @@ export default function DonationDetailPage() {
                 <span
                   className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold ${
                     reached
-                      ? "bg-[#2E7D32] text-white"
-                      : "bg-gray-100 dark:bg-gray-800 text-[#6B7280]"
+                      ? "bg-[#2D5A3D] text-white"
+                      : "bg-gray-100 dark:bg-gray-800 text-[#5F6560]"
                   }`}
                 >
                   {reached ? <CheckCircle2 className="h-4 w-4" /> : idx + 1}
                 </span>
                 <span
                   className={`text-sm capitalize ${
-                    reached ? "font-bold text-[#1F2937] dark:text-white" : "text-[#6B7280]"
+                    reached ? "font-bold text-[#1C1F1D] dark:text-white" : "text-[#5F6560]"
                   }`}
                 >
                   {st.replace("_", " ")}
@@ -260,7 +260,7 @@ export default function DonationDetailPage() {
       {/* Claim Modal */}
       <Modal open={claimOpen} onClose={() => setClaimOpen(false)} title="Claim Surplus Food">
         <div className="space-y-4">
-          <p className="text-sm text-[#6B7280] dark:text-gray-300">
+          <p className="text-sm text-[#5F6560] dark:text-gray-300">
             Confirm how many people your NGO/shelter can serve from{" "}
             <strong>{donation.eventName}</strong>.
           </p>
@@ -274,7 +274,7 @@ export default function DonationDetailPage() {
               min={1}
               value={peopleToServe}
               onChange={(e) => setPeopleToServe(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
             />
           </div>
           <div className="flex gap-2 justify-end">

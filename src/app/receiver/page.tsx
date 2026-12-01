@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useMemo, useState } from "react";
 import { List, Map as MapIcon } from "lucide-react";
@@ -68,17 +68,17 @@ export default function ReceiverDashboardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-bold">{t.availableFood}</h1>
-          <p className="text-sm text-[#6B7280] dark:text-gray-400">
+          <p className="text-sm text-[#5F6560] dark:text-gray-400">
             Sorted by nearest &amp; soonest-to-expire in Hyderabad
           </p>
         </div>
 
-        <div className="inline-flex rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 p-1">
+        <div className="inline-flex rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-900 p-1">
           <button
             type="button"
             onClick={() => setViewMode("list")}
             className={`min-h-[40px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer ${
-              viewMode === "list" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+              viewMode === "list" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
             }`}
           >
             <List className="h-4 w-4" />
@@ -88,7 +88,7 @@ export default function ReceiverDashboardPage() {
             type="button"
             onClick={() => setViewMode("map")}
             className={`min-h-[40px] px-3 rounded-lg inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer ${
-              viewMode === "map" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+              viewMode === "map" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
             }`}
           >
             <MapIcon className="h-4 w-4" />
@@ -98,12 +98,12 @@ export default function ReceiverDashboardPage() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-2">
+      <div className="flex gap-2 border-b border-[#E6E3DC] dark:border-gray-800 pb-2">
         <button
           type="button"
           onClick={() => setTab("available")}
           className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold cursor-pointer ${
-            tab === "available" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+            tab === "available" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
           }`}
         >
           {t.availableFood} ({available.length})
@@ -112,7 +112,7 @@ export default function ReceiverDashboardPage() {
           type="button"
           onClick={() => setTab("claimed")}
           className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold cursor-pointer ${
-            tab === "claimed" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+            tab === "claimed" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
           }`}
         >
           {t.claimedByMe} ({claimedByMe.length})
@@ -126,7 +126,7 @@ export default function ReceiverDashboardPage() {
             aria-label="Filter by max distance"
             value={maxDistanceKm}
             onChange={(e) => setMaxDistanceKm(Number(e.target.value))}
-            className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
+            className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
           >
             <option value={5}>Within 5 km</option>
             <option value={10}>Within 10 km</option>
@@ -138,7 +138,7 @@ export default function ReceiverDashboardPage() {
             aria-label="Filter by diet"
             value={dietFilter}
             onChange={(e) => setDietFilter(e.target.value as "all" | "veg" | "non_veg")}
-            className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
+            className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
           >
             <option value="all">All Food</option>
             <option value="veg">Pure Veg</option>
@@ -149,7 +149,7 @@ export default function ReceiverDashboardPage() {
             aria-label="Filter by minimum meals"
             value={minMeals}
             onChange={(e) => setMinMeals(Number(e.target.value))}
-            className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
+            className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-900 px-3 min-h-[44px] text-xs font-semibold"
           >
             <option value={0}>Any quantity</option>
             <option value={25}>25+ meals</option>

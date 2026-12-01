@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -130,12 +130,12 @@ function LoginContent() {
     <div className="max-w-lg mx-auto px-4 py-8 space-y-6">
       <Card>
         <div className="flex items-center gap-3 mb-5">
-          <div className="h-11 w-11 rounded-xl bg-[#E8F5E9] dark:bg-emerald-950 text-[#2E7D32] flex items-center justify-center">
+          <div className="h-11 w-11 rounded-xl bg-[#EDF3EE] dark:bg-emerald-950 text-[#2D5A3D] flex items-center justify-center">
             {step === "otp" ? <KeyRound className="h-5 w-5" /> : <Phone className="h-5 w-5" />}
           </div>
           <div>
             <h1 className="text-xl font-bold">{t.loginTitle}</h1>
-            <p className="text-xs text-[#6B7280] dark:text-gray-400">
+            <p className="text-xs text-[#5F6560] dark:text-gray-400">
               {step === "onboarding"
                 ? "Complete your Hyderabad profile"
                 : "OTP verified • Zero spam"}
@@ -146,7 +146,7 @@ function LoginContent() {
         {error && (
           <div
             role="alert"
-            className="mb-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 px-4 py-3 text-sm text-[#DC2626] dark:text-red-300"
+            className="mb-4 rounded-xl bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-900 px-4 py-3 text-sm text-[#991B1B] dark:text-red-300"
           >
             {error}
           </div>
@@ -158,8 +158,8 @@ function LoginContent() {
               <label htmlFor="phone-input" className="block text-sm font-semibold mb-1.5">
                 {t.phoneLabel}
               </label>
-              <div className="flex items-center rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]">
-                <span className="text-sm font-semibold text-[#6B7280] pr-2 border-r border-[#E5E7EB] dark:border-gray-700">
+              <div className="flex items-center rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]">
+                <span className="text-sm font-semibold text-[#5F6560] pr-2 border-r border-[#E6E3DC] dark:border-gray-700">
                   +91
                 </span>
                 <input
@@ -195,7 +195,7 @@ function LoginContent() {
                 placeholder="123456"
                 value={otp}
                 onChange={(e) => setOtp(e.target.value.replace(/[^\d]/g, ""))}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-center text-xl tracking-[0.4em] font-bold min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2E7D32]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-center text-xl tracking-[0.4em] font-bold min-h-[48px] focus:outline-none focus:ring-2 focus:ring-[#2D5A3D]"
                 required
               />
             </div>
@@ -206,19 +206,19 @@ function LoginContent() {
               <button
                 type="button"
                 onClick={() => setStep("phone")}
-                className="text-[#6B7280] hover:underline cursor-pointer min-h-[44px]"
+                className="text-[#5F6560] hover:underline cursor-pointer min-h-[44px]"
               >
                 Change number
               </button>
               {resendTimer > 0 ? (
-                <span className="text-[#6B7280]">
+                <span className="text-[#5F6560]">
                   {t.resendIn} {resendTimer}s
                 </span>
               ) : (
                 <button
                   type="button"
                   onClick={() => setResendTimer(30)}
-                  className="font-semibold text-[#2E7D32] hover:underline cursor-pointer min-h-[44px]"
+                  className="font-semibold text-[#2D5A3D] hover:underline cursor-pointer min-h-[44px]"
                 >
                   {t.resendOtp}
                 </button>
@@ -239,8 +239,8 @@ function LoginContent() {
                     onClick={() => setRole(r)}
                     className={`min-h-[48px] rounded-xl border text-xs font-bold capitalize cursor-pointer transition-colors ${
                       role === r
-                        ? "bg-[#2E7D32] text-white border-[#2E7D32]"
-                        : "bg-white dark:bg-gray-950 border-[#E5E7EB] dark:border-gray-700 text-[#1F2937] dark:text-gray-200"
+                        ? "bg-[#2D5A3D] text-white border-[#2D5A3D]"
+                        : "bg-white dark:bg-gray-950 border-[#E6E3DC] dark:border-gray-700 text-[#1C1F1D] dark:text-gray-200"
                     }`}
                   >
                     {r}
@@ -258,7 +258,7 @@ function LoginContent() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. Ramesh Goud"
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
                 required
               />
             </div>
@@ -276,7 +276,7 @@ function LoginContent() {
                 value={organizationName}
                 onChange={(e) => setOrganizationName(e.target.value)}
                 placeholder="e.g. Sri Sai Function Hall"
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
               />
             </div>
 
@@ -290,7 +290,7 @@ function LoginContent() {
                   value={fssaiOrRegNumber}
                   onChange={(e) => setFssaiOrRegNumber(e.target.value)}
                   placeholder="e.g. TS-NGO-2024-XXXX"
-                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                  className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
                 />
               </div>
             )}
@@ -308,7 +308,7 @@ function LoginContent() {
                     setArea(nextArea);
                     if (HYDERABAD_AREAS[nextArea]) setPin(HYDERABAD_AREAS[nextArea]);
                   }}
-                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                  className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
                 >
                   {Object.keys(HYDERABAD_AREAS).map((a) => (
                     <option key={a} value={a}>
@@ -326,14 +326,14 @@ function LoginContent() {
                   value={address}
                   onChange={(e) => setAddress(e.target.value)}
                   placeholder="Plot / Road / Landmark"
-                  className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+                  className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
                   required
                 />
               </div>
             </div>
 
             <div>
-              <span className="block text-xs font-semibold text-[#6B7280] mb-1.5">
+              <span className="block text-xs font-semibold text-[#5F6560] mb-1.5">
                 Tap or drag pin on map ({pin.lat}, {pin.lng})
               </span>
               <MapView center={pin} interactivePin onPinChange={setPin} heightClass="h-48" />
@@ -348,8 +348,8 @@ function LoginContent() {
       </Card>
 
       {showDemoAuth && (
-        <Card className="bg-[#E8F5E9]/50 dark:bg-emerald-950/20 border-[#2E7D32]/20">
-          <div className="flex items-center gap-2 text-xs font-bold text-[#2E7D32] dark:text-emerald-400 mb-3">
+        <Card className="bg-[#EDF3EE]/50 dark:bg-emerald-950/20 border-[#2D5A3D]/20">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#2D5A3D] dark:text-emerald-400 mb-3">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
             <span>Quick Demo Access (Seeded Hyderabad Accounts)</span>
           </div>

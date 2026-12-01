@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -52,8 +52,8 @@ export default function ProfilePage() {
 
       <Card>
         <form onSubmit={handleSave} className="space-y-4">
-          <div className="flex items-center justify-between text-xs bg-[#E8F5E9] dark:bg-emerald-950/50 rounded-xl px-3.5 py-2.5">
-            <span className="font-bold uppercase text-[#2E7D32] dark:text-emerald-300">
+          <div className="flex items-center justify-between text-xs bg-[#EDF3EE] dark:bg-emerald-950/50 rounded-xl px-3.5 py-2.5">
+            <span className="font-bold uppercase text-[#2D5A3D] dark:text-emerald-300">
               Role: {currentUser.role}
             </span>
             <span className="font-semibold capitalize">
@@ -69,7 +69,7 @@ export default function ProfilePage() {
               id="prof-name"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
             />
           </div>
 
@@ -81,7 +81,7 @@ export default function ProfilePage() {
               id="prof-org"
               value={organizationName}
               onChange={(e) => setOrganizationName(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
             />
           </div>
 
@@ -94,7 +94,7 @@ export default function ProfilePage() {
                 id="prof-area"
                 value={area}
                 onChange={(e) => setArea(e.target.value)}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
               >
                 {Object.keys(HYDERABAD_AREAS).map((a) => (
                   <option key={a} value={a}>
@@ -111,7 +111,7 @@ export default function ProfilePage() {
                 id="prof-lang"
                 value={locale}
                 onChange={(e) => setLocale(e.target.value as Locale)}
-                className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
+                className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[48px]"
               >
                 <option value="en">English</option>
                 <option value="te">తెలుగు</option>
@@ -128,7 +128,7 @@ export default function ProfilePage() {
               id="prof-addr"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+              className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
             />
           </div>
 
@@ -143,18 +143,18 @@ export default function ProfilePage() {
               max={25}
               value={radiusKm}
               onChange={(e) => setRadiusKm(Number(e.target.value))}
-              className="w-full accent-[#2E7D32]"
+              className="w-full accent-[#2D5A3D]"
             />
           </div>
 
           {currentUser.role === "volunteer" && (
-            <label className="flex items-center justify-between rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-3.5 cursor-pointer">
+            <label className="flex items-center justify-between rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-3.5 cursor-pointer">
               <span className="text-sm font-semibold">Available for Pickups</span>
               <input
                 type="checkbox"
                 checked={isAvailable}
                 onChange={(e) => setIsAvailable(e.target.checked)}
-                className="h-5 w-5 accent-[#2E7D32]"
+                className="h-5 w-5 accent-[#2D5A3D]"
               />
             </label>
           )}

@@ -12,8 +12,8 @@ interface LanguageSwitcherProps {
 
 export function LanguageSwitcher({ locale, onChange }: LanguageSwitcherProps) {
   return (
-    <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-900 px-2.5 min-h-[44px] text-xs font-medium text-[#1F2937] dark:text-gray-100">
-      <Globe className="h-4 w-4 text-[#2E7D32]" aria-hidden="true" />
+    <label className="inline-flex items-center gap-1.5 rounded-xl border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white dark:bg-[#191B19] px-2.5 min-h-[44px] text-xs font-medium text-[#1C1F1D] dark:text-[#F3F4F1]">
+      <Globe className="h-4 w-4 text-[#2D5A3D] dark:text-[#86B896]" aria-hidden="true" />
       <span className="sr-only">Select language</span>
       <select
         value={locale}
@@ -22,7 +22,7 @@ export function LanguageSwitcher({ locale, onChange }: LanguageSwitcherProps) {
         className="bg-transparent focus:outline-none cursor-pointer pr-1"
       >
         {(Object.keys(LOCALE_LABELS) as Locale[]).map((code) => (
-          <option key={code} value={code} className="bg-white dark:bg-gray-900">
+          <option key={code} value={code} className="bg-white dark:bg-[#191B19]">
             {LOCALE_LABELS[code]}
           </option>
         ))}

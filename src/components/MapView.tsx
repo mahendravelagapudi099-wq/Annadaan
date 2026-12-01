@@ -41,7 +41,6 @@ export function MapView({
 
       if (cancelled || !containerRef.current) return;
 
-      // Clean up any existing instance on re-render
       if (mapRef.current) {
         mapRef.current.remove();
         mapRef.current = null;
@@ -57,9 +56,9 @@ export function MapView({
 
       const pinIcon = L.divIcon({
         className: "annadaan-map-pin",
-        html: `<div style="width:24px;height:24px;border-radius:9999px;background:#2E7D32;border:3px solid #FFF8EE;box-shadow:0 2px 6px rgba(0,0,0,0.35);"></div>`,
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
+        html: `<div style="width:22px;height:22px;border-radius:9999px;background:#2D5A3D;border:3px solid #FAF8F4;box-shadow:0 2px 6px rgba(28,31,29,0.3);"></div>`,
+        iconSize: [22, 22],
+        iconAnchor: [11, 11],
       });
 
       const activeMarkers =
@@ -121,7 +120,7 @@ export function MapView({
   return (
     <div
       ref={containerRef}
-      className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-[#E5E7EB] dark:border-gray-700 bg-[#E8F5E9]/40`}
+      className={`w-full ${heightClass} rounded-2xl overflow-hidden border border-[#E6E3DC] dark:border-[#2A2D2A] bg-[#EDF3EE]/40`}
       aria-label="Hyderabad Map"
     />
   );

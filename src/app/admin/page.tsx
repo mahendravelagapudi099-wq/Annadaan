@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -46,29 +46,29 @@ export default function AdminPanelPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
       <div className="flex items-center gap-2.5">
-        <ShieldCheck className="h-6 w-6 text-[#2E7D32]" />
+        <ShieldCheck className="h-6 w-6 text-[#2D5A3D]" />
         <h1 className="text-2xl font-bold">{t.adminPanelTitle}</h1>
       </div>
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <Card padding="sm">
-          <p className="text-xs text-[#6B7280]">Pending Approvals</p>
-          <p className="text-2xl font-extrabold text-[#D97706]">{pendingProfiles.length}</p>
+          <p className="text-xs text-[#5F6560]">Pending Approvals</p>
+          <p className="text-2xl font-bold tabular-nums text-[#8A4F14]">{pendingProfiles.length}</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs text-[#6B7280]">Total Donations</p>
-          <p className="text-2xl font-extrabold">{normalizedDonations.length}</p>
+          <p className="text-xs text-[#5F6560]">Total Donations</p>
+          <p className="text-2xl font-bold tabular-nums">{normalizedDonations.length}</p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs text-[#6B7280]">Completed</p>
-          <p className="text-2xl font-extrabold text-[#16A34A]">
+          <p className="text-xs text-[#5F6560]">Completed</p>
+          <p className="text-2xl font-bold tabular-nums text-[#2D5A3D]">
             {normalizedDonations.filter((d) => d.status === "completed").length}
           </p>
         </Card>
         <Card padding="sm">
-          <p className="text-xs text-[#6B7280]">Expired Flag</p>
-          <p className="text-2xl font-extrabold text-[#DC2626] flex items-center gap-1.5">
+          <p className="text-xs text-[#5F6560]">Expired Flag</p>
+          <p className="text-2xl font-bold tabular-nums text-[#991B1B] flex items-center gap-1.5">
             {expiredCount}
             {expiredCount > 0 && <AlertTriangle className="h-4 w-4" />}
           </p>
@@ -79,13 +79,13 @@ export default function AdminPanelPage() {
       <Card className="space-y-4">
         <h2 className="text-lg font-bold">Verification Queue</h2>
         {pendingProfiles.length === 0 ? (
-          <p className="text-sm text-[#6B7280]">All pending organizations and volunteers reviewed.</p>
+          <p className="text-sm text-[#5F6560]">All pending organizations and volunteers reviewed.</p>
         ) : (
           <div className="space-y-3">
             {pendingProfiles.map((p) => (
               <div
                 key={p.id}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E5E7EB] dark:border-gray-700 p-4"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#E6E3DC] dark:border-gray-700 p-4"
               >
                 <div>
                   <p className="font-bold">
@@ -94,7 +94,7 @@ export default function AdminPanelPage() {
                       {p.role}
                     </span>
                   </p>
-                  <p className="text-xs text-[#6B7280]">
+                  <p className="text-xs text-[#5F6560]">
                     {p.name} • {p.area} • {p.phone}
                     {p.fssaiOrRegNumber ? ` • Reg: ${p.fssaiOrRegNumber}` : ""}
                   </p>
@@ -132,7 +132,7 @@ export default function AdminPanelPage() {
             aria-label="Filter donations by status"
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as DonationStatus | "all")}
-            className="rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[44px] text-xs font-semibold"
+            className="rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3 min-h-[44px] text-xs font-semibold"
           >
             <option value="all">All Statuses</option>
             <option value="posted">Posted</option>
@@ -149,7 +149,7 @@ export default function AdminPanelPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-[#E5E7EB] dark:border-gray-800 text-xs text-[#6B7280]">
+              <tr className="border-b border-[#E6E3DC] dark:border-gray-800 text-xs text-[#5F6560]">
                 <th className="py-2 pr-3">Event</th>
                 <th className="py-2 pr-3">Donor</th>
                 <th className="py-2 pr-3">Area</th>
@@ -161,14 +161,14 @@ export default function AdminPanelPage() {
               {filteredDonations.map((d) => (
                 <tr
                   key={d.id}
-                  className="border-b border-[#E5E7EB]/60 dark:border-gray-800/60 last:border-0"
+                  className="border-b border-[#E6E3DC]/60 dark:border-gray-800/60 last:border-0"
                 >
                   <td className="py-3 pr-3 font-semibold">
-                    <Link href={`/donations/${d.id}`} className="hover:text-[#2E7D32]">
+                    <Link href={`/donations/${d.id}`} className="hover:text-[#2D5A3D]">
                       {d.eventName}
                     </Link>
                   </td>
-                  <td className="py-3 pr-3 text-[#6B7280]">{d.donorOrgName}</td>
+                  <td className="py-3 pr-3 text-[#5F6560]">{d.donorOrgName}</td>
                   <td className="py-3 pr-3">{d.area}</td>
                   <td className="py-3 pr-3">{d.approxMeals}</td>
                   <td className="py-3">
@@ -195,7 +195,7 @@ export default function AdminPanelPage() {
             value={rejectReason}
             onChange={(e) => setRejectReason(e.target.value)}
             placeholder="e.g. Invalid NGO registration number"
-            className="w-full rounded-xl border border-[#E5E7EB] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
+            className="w-full rounded-xl border border-[#E6E3DC] dark:border-gray-700 bg-white dark:bg-gray-950 px-3.5 min-h-[48px]"
           />
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={() => setRejectTargetId(null)}>

@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import React, { useState } from "react";
 import Link from "next/link";
@@ -38,17 +38,17 @@ export default function VolunteerDashboardPage() {
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
       <div>
         <h1 className="text-2xl font-bold">{t.pickupsTitle}</h1>
-        <p className="text-sm text-[#6B7280] dark:text-gray-400">
+        <p className="text-sm text-[#5F6560] dark:text-gray-400">
           Claimed donations ready for pickup across Hyderabad
         </p>
       </div>
 
-      <div className="flex gap-2 border-b border-[#E5E7EB] dark:border-gray-800 pb-2">
+      <div className="flex gap-2 border-b border-[#E6E3DC] dark:border-gray-800 pb-2">
         <button
           type="button"
           onClick={() => setTab("available")}
           className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold cursor-pointer ${
-            tab === "available" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+            tab === "available" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
           }`}
         >
           Needs Volunteer ({availablePickups.length})
@@ -57,7 +57,7 @@ export default function VolunteerDashboardPage() {
           type="button"
           onClick={() => setTab("mine")}
           className={`min-h-[44px] px-4 rounded-xl text-sm font-semibold cursor-pointer ${
-            tab === "mine" ? "bg-[#2E7D32] text-white" : "text-[#6B7280]"
+            tab === "mine" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
           }`}
         >
           {t.myPickups} ({myPickups.length})
@@ -79,7 +79,7 @@ export default function VolunteerDashboardPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h2 className="text-base font-bold">{d.eventName}</h2>
-                    <p className="text-xs text-[#6B7280]">
+                    <p className="text-xs text-[#5F6560]">
                       ~{d.approxMeals} meals • {distKm} km from you
                     </p>
                   </div>
@@ -90,15 +90,15 @@ export default function VolunteerDashboardPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-xl bg-[#FFF8EE] dark:bg-gray-800/60 p-3">
-                    <span className="font-bold text-[#6B7280] block mb-0.5">PICKUP</span>
+                  <div className="rounded-xl bg-[#FAF8F4] dark:bg-gray-800/60 p-3">
+                    <span className="font-bold text-[#5F6560] block mb-0.5">PICKUP</span>
                     <span className="flex items-start gap-1">
-                      <MapPin className="h-3.5 w-3.5 text-[#2E7D32] shrink-0 mt-0.5" />
+                      <MapPin className="h-3.5 w-3.5 text-[#2D5A3D] shrink-0 mt-0.5" />
                       {d.address}, {d.area}
                     </span>
                   </div>
-                  <div className="rounded-xl bg-[#E8F5E9]/60 dark:bg-emerald-950/30 p-3">
-                    <span className="font-bold text-[#6B7280] block mb-0.5">DROP-OFF</span>
+                  <div className="rounded-xl bg-[#EDF3EE]/60 dark:bg-emerald-950/30 p-3">
+                    <span className="font-bold text-[#5F6560] block mb-0.5">DROP-OFF</span>
                     <span>
                       {d.claimedByName} — {d.claimedByAddress || "Hyderabad"}
                     </span>

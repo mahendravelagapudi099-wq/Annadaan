@@ -44,40 +44,57 @@ export default function LandingPage() {
 
   return (
     <div className="flex flex-col">
-      {/* Hero — clean editorial typography on warm alabaster canvas */}
-      <section className="px-4 pt-14 pb-12 sm:pt-20 sm:pb-16">
-        <div className="max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#1C1F1D] dark:text-[#F3F4F1] leading-[1.12] mb-5">
-              {t.heroHeadline}
-            </h1>
-            <p className="text-base sm:text-lg text-[#5F6560] dark:text-[#9CA39D] max-w-[62ch] leading-relaxed mb-8">
-              {t.heroSubheadline}
-            </p>
-          </motion.div>
+      {/* Hero — editorial split on warm alabaster canvas */}
+      <section className="px-4 pt-10 pb-12 sm:pt-16 sm:pb-14">
+        <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div className="lg:col-span-6">
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#1C1F1D] dark:text-[#F3F4F1] leading-[1.12] mb-5">
+                {t.heroHeadline}
+              </h1>
+              <p className="text-base sm:text-lg text-[#5F6560] dark:text-[#9CA39D] max-w-[58ch] leading-relaxed mb-8">
+                {t.heroSubheadline}
+              </p>
+            </motion.div>
 
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 max-w-xl">
-            <Link href="/login?role=donor" className="flex-1">
-              <Button variant="primary" size="lg" fullWidth>
-                {t.ctaDonate}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Button>
-            </Link>
-            <Link href="/login?role=receiver" className="flex-1">
-              <Button variant="secondary" size="lg" fullWidth>
-                {t.ctaReceiveVolunteer}
-              </Button>
-            </Link>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <Link href="/login?role=donor" className="flex-1">
+                <Button variant="primary" size="lg" fullWidth>
+                  {t.ctaDonate}
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              </Link>
+              <Link href="/login?role=receiver" className="flex-1">
+                <Button variant="secondary" size="lg" fullWidth>
+                  {t.ctaReceiveVolunteer}
+                </Button>
+              </Link>
+            </div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-6"
+          >
+            <div className="overflow-hidden rounded-2xl border border-[#E6E3DC] dark:border-[#2A2D2A] bg-white dark:bg-[#191B19] aspect-[16/10]">
+              <img
+                src="/images/hero-meal-sharing.jpg"
+                alt="Freshly cooked South Indian vegetarian food packed cleanly in stainless-steel vessels for Hyderabad community sharing"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Impact Strip — hairline-divided tabular numbers */}
-      <section className="max-w-3xl mx-auto w-full px-4 pb-12">
+      <section className="max-w-5xl mx-auto w-full px-4 pb-12">
         <div className="grid grid-cols-3 divide-x divide-[#E6E3DC] dark:divide-[#2A2D2A] rounded-2xl bg-white dark:bg-[#191B19] border border-[#E6E3DC] dark:border-[#2A2D2A] py-5">
           <div className="px-4 text-center">
             <p className="text-2xl sm:text-3xl font-bold text-[#2D5A3D] dark:text-[#86B896] tabular-nums">
@@ -107,7 +124,7 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works — editorial rule-separated rows */}
-      <section className="max-w-3xl mx-auto w-full px-4 py-8">
+      <section className="max-w-5xl mx-auto w-full px-4 py-8">
         <h2 className="text-xl sm:text-2xl font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] mb-6">
           {t.howItWorksTitle}
         </h2>
@@ -118,7 +135,7 @@ export default function LandingPage() {
             { title: t.step3Title, desc: t.step3Desc },
           ].map((step) => (
             <div key={step.title} className="py-5 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-8">
-              <h3 className="text-base font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] sm:w-56 shrink-0">
+              <h3 className="text-base font-semibold text-[#1C1F1D] dark:text-[#F3F4F1] sm:w-64 shrink-0">
                 {step.title}
               </h3>
               <p className="text-sm text-[#5F6560] dark:text-[#9CA39D] leading-relaxed">
@@ -129,10 +146,10 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Trust & Food Safety — tinted surface with matching hue text */}
-      <section className="max-w-3xl mx-auto w-full px-4 py-8">
-        <div className="rounded-2xl bg-[#EDF3EE] dark:bg-[#1C2A21] border border-[#2D5A3D]/15 dark:border-[#2D5A3D]/40 p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3 max-w-lg">
+      {/* Trust & Food Safety — tinted surface with matching hue text & image */}
+      <section className="max-w-5xl mx-auto w-full px-4 py-8">
+        <div className="rounded-2xl bg-[#EDF3EE] dark:bg-[#1C2A21] border border-[#2D5A3D]/15 dark:border-[#2D5A3D]/40 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <div className="md:col-span-7 space-y-3">
             <h2 className="text-lg font-semibold text-[#1F422B] dark:text-[#CBE0D0]">
               {t.safetyTitle}
             </h2>
@@ -151,18 +168,27 @@ export default function LandingPage() {
                 <span>{t.safetyRule3}</span>
               </li>
             </ul>
+            <div className="pt-3">
+              <Link href="/login">
+                <Button variant="primary" size="lg">
+                  Join Hyderabad Network
+                </Button>
+              </Link>
+            </div>
           </div>
-          <Link href="/login" className="shrink-0 w-full md:w-auto">
-            <Button variant="primary" size="lg" fullWidth>
-              Join Hyderabad Network
-            </Button>
-          </Link>
+          <div className="md:col-span-5 overflow-hidden rounded-xl border border-[#2D5A3D]/15 aspect-[16/10]">
+            <img
+              src="/images/safety-hygiene.jpg"
+              alt="Sealed stainless-steel food containers prepared hygienically for volunteer pickup"
+              className="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </section>
 
       {/* Footer */}
       <footer className="border-t border-[#E6E3DC] dark:border-[#2A2D2A] mt-8">
-        <div className="max-w-3xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-[#5F6560] dark:text-[#9CA39D]">
             Annadaan Hyderabad • Madhapur • Banjara Hills • Secunderabad • Kukatpally • Gachibowli
           </p>

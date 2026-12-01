@@ -33,12 +33,12 @@ export function CountdownTimer({ safeUntil, compact = false }: CountdownTimerPro
   }, [safeUntil]);
 
   const colorClasses = state.urgent
-    ? "bg-red-50 text-[#DC2626] border-red-200 dark:bg-red-950/50 dark:text-red-300 dark:border-red-900"
-    : "bg-[#FEF3C7] text-[#B45309] border-[#F59E0B]/30 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-900";
+    ? "bg-[#FDF1F1] text-[#991B1B] border-[#F2D0D0] dark:bg-[#2E1919] dark:text-[#E6A3A3] dark:border-[#4F2929]"
+    : "bg-[#FBF4EB] text-[#8A4F14] border-[#E8D5BD] dark:bg-[#292015] dark:text-[#E5B887] dark:border-[#4A3822]";
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-lg border font-semibold ${
+      className={`inline-flex items-center gap-1.5 rounded-lg border font-medium tabular-nums ${
         compact ? "px-2 py-0.5 text-xs" : "px-3 py-1.5 text-sm"
       } ${colorClasses}`}
       aria-live="polite"
