@@ -48,7 +48,7 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
   // Pre-warm lazy story images once section approaches viewport
   useEffect(() => {
     const el = sectionRef.current;
-    if (!el) return;
+    if (!el || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
@@ -64,7 +64,7 @@ export function HowItWorksSection({ t }: HowItWorksSectionProps) {
 
   // Track active step as user scrolls right column steps on desktop
   useEffect(() => {
-    if (!isDesktop) return;
+    if (!isDesktop || !("IntersectionObserver" in window)) return;
     const els = stepRefs.current.filter((el): el is HTMLLIElement => Boolean(el));
     if (els.length === 0) return;
 

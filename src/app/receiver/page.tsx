@@ -186,6 +186,9 @@ export default function ReceiverDashboardPage() {
         </div>
       )}
 
+      <h2 className="sr-only">
+        {tab === "available" ? t.availableFood : t.claimedByMe}
+      </h2>
       {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
 
       {loading ? (
