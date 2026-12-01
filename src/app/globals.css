@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-primary: #2E7D32;
+  --color-primary-hover: #1B5E20;
+  --color-primary-tint: #E8F5E9;
+  --color-accent: #F59E0B;
+  --color-accent-tint: #FEF3C7;
+  --color-cream: #FFF8EE;
+  --color-surface: #FFFFFF;
+  --color-ink: #1F2937;
+  --color-muted: #6B7280;
+  --color-border: #E5E7EB;
+  --color-success: #16A34A;
+  --color-warning: #D97706;
+  --color-danger: #DC2626;
+  --color-info: #2563EB;
+
+  --font-heading: var(--font-poppins), "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Noto Sans Telugu", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: #FFF8EE;
+    color: #1F2937;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    background-color: #111827;
+    color: #F9FAFB;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Ensure Leaflet map tiles and controls stay beneath modals */
+.leaflet-container {
+  z-index: 10;
+  font-family: var(--font-body);
+}

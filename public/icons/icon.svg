@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Annadaan logo">
+  <rect width="512" height="512" rx="112" fill="#2E7D32"/>
+  <circle cx="256" cy="256" r="168" fill="#FFF8EE"/>
+  <path d="M168 276c0 52 39 92 88 92s88-40 88-92H168z" fill="#2E7D32"/>
+  <path d="M150 260h212" stroke="#1B5E20" stroke-width="20" stroke-linecap="round"/>
+  <path d="M256 136c-22 24-30 46-22 66 6 14 22 20 22 20s16-6 22-20c8-20 0-42-22-66z" fill="#F59E0B"/>
+</svg>
