@@ -113,9 +113,12 @@ export default function PostDonationPage() {
     setStep((s) => Math.min(3, s + 1));
   };
 
-  const handleSubmit = () => {
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async () => {
     if (!validateStep()) return;
-    const created = createDonation({
+    setSubmitting(true);
+    const created = await createDonation({
       eventType,
       eventName: eventName.trim(),
       address: address.trim(),
@@ -129,6 +132,7 @@ export default function PostDonationPage() {
       packagingAvailable,
       freshnessConfirmed,
     });
+    setSubmitting(false);
     if (created) {
       localStorage.removeItem(DRAFT_KEY);
       router.push(`/donations/${created.id}`);
@@ -481,7 +485,7 @@ export default function PostDonationPage() {
               <ArrowRight className="h-4 w-4" />
             </Button>
           ) : (
-            <Button type="button" variant="primary" onClick={handleSubmit}>
+            <Button type="button" variant="primary" loading={submitting} onClick={handleSubmit}>
               <CheckCircle2 className="h-4 w-4" />
               Post Donation Now
             </Button>

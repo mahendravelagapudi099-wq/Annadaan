@@ -8,9 +8,11 @@ import { getTranslations } from "@/lib/i18n";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorBanner } from "@/components/ui/ErrorBanner";
+import { DonationCardSkeleton } from "@/components/ui/Skeleton";
 
 export default function NotificationsPage() {
-  const { currentUser, notifications, markAllNotificationsRead, locale } = useApp();
+  const { currentUser, notifications, loading, error, refreshData, markAllNotificationsRead, locale } = useApp();
   const t = getTranslations(locale);
 
   const visible = notifications.filter(
@@ -33,7 +35,14 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      {visible.length === 0 ? (
+      {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
+
+      {loading ? (
+        <div className="space-y-2.5">
+          <DonationCardSkeleton />
+          <DonationCardSkeleton />
+        </div>
+      ) : visible.length === 0 ? (
         <EmptyState
           title="No notifications yet"
           description="You will see alerts for new donations, claims, pickups, and expiry warnings here."

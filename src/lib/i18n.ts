@@ -1,4 +1,4 @@
-import type { Locale } from "@/types/annadaan";
+import type { DonationStatus, Locale } from "@/types/annadaan";
 
 export const LOCALE_LABELS: Record<Locale, string> = {
   en: "English",
@@ -42,6 +42,7 @@ type TranslationMap = {
   claimedByMe: string;
   pickupsTitle: string;
   myPickups: string;
+  needsVolunteer: string;
   notificationsTitle: string;
   markAllRead: string;
   historyImpactTitle: string;
@@ -52,6 +53,13 @@ type TranslationMap = {
   logout: string;
   pendingVerificationTitle: string;
   pendingVerificationDesc: string;
+  claimFood: string;
+  acceptPickup: string;
+  cancelDonation: string;
+  editDonation: string;
+  confirmReceipt: string;
+  searchPlaceholder: string;
+  statusLabels: Record<DonationStatus, string>;
 };
 
 export const TRANSLATIONS: Record<Locale, TranslationMap> = {
@@ -93,6 +101,7 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     claimedByMe: "Claimed by me",
     pickupsTitle: "Pickups",
     myPickups: "My pickups",
+    needsVolunteer: "Needs Volunteer",
     notificationsTitle: "Notifications",
     markAllRead: "Mark all read",
     historyImpactTitle: "History & Impact",
@@ -104,6 +113,22 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     pendingVerificationTitle: "Verification Pending",
     pendingVerificationDesc:
       "An Annadaan admin is reviewing your organization/volunteer details. You can view your profile while waiting.",
+    claimFood: "Claim this food",
+    acceptPickup: "Accept pickup",
+    cancelDonation: "Cancel Donation",
+    editDonation: "Edit Donation",
+    confirmReceipt: "Confirm Receipt & Feedback",
+    searchPlaceholder: "Search area or food item (e.g. Madhapur, Biryani)",
+    statusLabels: {
+      posted: "Posted",
+      claimed: "Claimed",
+      volunteer_assigned: "Volunteer Assigned",
+      picked_up: "Picked Up",
+      delivered: "Delivered",
+      completed: "Completed",
+      expired: "Expired",
+      cancelled: "Cancelled",
+    },
   },
   te: {
     appName: "అన్నదానం",
@@ -143,6 +168,7 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     claimedByMe: "నేను క్లెయిమ్ చేసినవి",
     pickupsTitle: "పికప్‌లు",
     myPickups: "నా పికప్‌లు",
+    needsVolunteer: "వాలంటీర్ అవసరం",
     notificationsTitle: "నోటిఫికేషన్లు",
     markAllRead: "అన్నీ చదివినట్లు గుర్తించు",
     historyImpactTitle: "చరిత్ర & ప్రభావం",
@@ -154,6 +180,22 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     pendingVerificationTitle: "ధృవీకరణ పెండింగ్‌లో ఉంది",
     pendingVerificationDesc:
       "అన్నదానం అడ్మిన్ మీ వివరాలను పరిశీలిస్తున్నారు. ఆమోదం తర్వాత మీరు అన్ని ఫీచర్లను ఉపయోగించవచ్చు.",
+    claimFood: "ఈ ఆహారాన్ని క్లెయిమ్ చేయండి",
+    acceptPickup: "పికప్ అంగీకరించండి",
+    cancelDonation: "దానాన్ని రద్దు చేయండి",
+    editDonation: "దానాన్ని సవరించండి",
+    confirmReceipt: "స్వీకరణను నిర్ధారించండి",
+    searchPlaceholder: "ప్రాంతం లేదా ఆహారం వెతకండి",
+    statusLabels: {
+      posted: "పోస్ట్ చేయబడింది",
+      claimed: "క్లెయిమ్ అయింది",
+      volunteer_assigned: "వాలంటీర్ నియమించబడ్డారు",
+      picked_up: "పికప్ అయింది",
+      delivered: "డెలివరీ అయింది",
+      completed: "పూర్తయింది",
+      expired: "గడువు ముగిసింది",
+      cancelled: "రద్దు చేయబడింది",
+    },
   },
   hi: {
     appName: "अन्नदान",
@@ -193,6 +235,7 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     claimedByMe: "मेरे द्वारा दावा किया गया",
     pickupsTitle: "पिकअप",
     myPickups: "मेरे पिकअप",
+    needsVolunteer: "स्वयंसेवक आवश्यक",
     notificationsTitle: "सूचनाएँ",
     markAllRead: "सभी को पढ़ा हुआ चिह्नित करें",
     historyImpactTitle: "इतिहास और प्रभाव",
@@ -204,6 +247,22 @@ export const TRANSLATIONS: Record<Locale, TranslationMap> = {
     pendingVerificationTitle: "सत्यापन लंबित है",
     pendingVerificationDesc:
       "अन्नदान एडमिन आपके विवरण की समीक्षा कर रहा है। स्वीकृति के बाद आप सभी सुविधाएँ उपयोग कर सकेंगे।",
+    claimFood: "इस भोजन का दावा करें",
+    acceptPickup: "पिकअप स्वीकार करें",
+    cancelDonation: "दान रद्द करें",
+    editDonation: "दान संपादित करें",
+    confirmReceipt: "प्राप्ति की पुष्टि करें",
+    searchPlaceholder: "क्षेत्र या भोजन खोजें (जैसे माधापुर, बिरयानी)",
+    statusLabels: {
+      posted: "पोस्ट किया गया",
+      claimed: "दावा किया गया",
+      volunteer_assigned: "स्वयंसेवक नियुक्त",
+      picked_up: "पिकअप हुआ",
+      delivered: "डिलीवर हुआ",
+      completed: "पूर्ण",
+      expired: "समाप्त",
+      cancelled: "रद्द",
+    },
   },
 };
 

@@ -26,7 +26,13 @@ Annadaan is a mobile-first Progressive Web App (PWA) for Hyderabad, India, conne
    > If Supabase env vars are left unset, Annadaan runs in **Demo Mode** with pre-seeded Hyderabad data (Madhapur, Banjara Hills, Secunderabad, Kukatpally, Gachibowli) and quick-login buttons for all 4 roles.
 
 3. **Apply Supabase Schema & Seed Data (for production Supabase):**
-   Run `supabase/migrations/0001_initial_schema.sql` and `supabase/seed.sql` in the Supabase SQL Editor (or via `supabase db push`).
+   Run `supabase/migrations/0001_initial_schema.sql`, `supabase/migrations/0002_full_mvp_backend.sql`, and `supabase/seed.sql` in the Supabase SQL Editor (or via `supabase db push`).
+   This enables:
+   - Row-Level Security + post-claim phone reveal (`get_donation_contacts`)
+   - Atomic `claim_donation` and `accept_pickup` Postgres RPCs
+   - Automatic nearby receiver & status-change notification triggers
+   - Public impact aggregate stats (`/api/impact`) and auto-expiry cron (`/api/cron/expire` via `vercel.json`)
+   - `pickup-photos` Supabase Storage bucket for volunteer quality checks
 
 4. **Run the development server:**
    ```bash

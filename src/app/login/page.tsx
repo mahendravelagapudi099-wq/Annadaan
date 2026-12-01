@@ -101,14 +101,15 @@ function LoginContent() {
     }
   };
 
-  const handleOnboardingSubmit = (e: React.FormEvent) => {
+  const handleOnboardingSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
     if (!name.trim() || !address.trim()) {
       setError("Please fill in your name and address.");
       return;
     }
-    completeOnboarding({
+    setSubmitting(true);
+    await completeOnboarding({
       phone: `+91${phone.replace(/[^\d]/g, "")}`,
       name: name.trim(),
       organizationName: organizationName.trim() || name.trim(),
@@ -122,6 +123,7 @@ function LoginContent() {
       notificationRadiusKm: 10,
       isAvailable: true,
     });
+    setSubmitting(false);
   };
 
   const showDemoAuth = process.env.NEXT_PUBLIC_ENABLE_DEMO_AUTH !== "false";

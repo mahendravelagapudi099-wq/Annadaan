@@ -13,8 +13,29 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function LandingPage() {
   const router = useRouter();
-  const { currentUser, donations, profiles, locale, setLocale, loading } = useApp();
+  const { currentUser, donations, profiles, isLiveBackend, locale, setLocale, loading } = useApp();
   const t = getTranslations(locale);
+  const [liveStats, setLiveStats] = React.useState<{
+    mealsSaved: number;
+    donationsCompleted: number;
+    partnersJoined: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!isLiveBackend) return;
+    fetch("/api/impact")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && data.source === "supabase") {
+          setLiveStats({
+            mealsSaved: data.mealsSaved,
+            donationsCompleted: data.donationsCompleted,
+            partnersJoined: data.partnersJoined,
+          });
+        }
+      })
+      .catch(() => undefined);
+  }, [isLiveBackend]);
 
   useEffect(() => {
     if (loading || !currentUser) return;
@@ -31,16 +52,17 @@ export default function LandingPage() {
 
   const completedDonations = donations.filter((d) => d.status === "completed");
   const totalMealsSaved =
-    1420 +
-    completedDonations.reduce((sum, d) => sum + (d.peopleFed ?? d.approxMeals), 0);
-  const totalCompletedCount = 42 + completedDonations.length;
+    liveStats?.mealsSaved ??
+    1420 + completedDonations.reduce((sum, d) => sum + (d.peopleFed ?? d.approxMeals), 0);
+  const totalCompletedCount = liveStats?.donationsCompleted ?? 42 + completedDonations.length;
   const totalPartners =
+    liveStats?.partnersJoined ??
     18 +
-    profiles.filter(
-      (p) =>
-        (p.role === "receiver" || p.role === "volunteer") &&
-        p.verificationStatus === "verified"
-    ).length;
+      profiles.filter(
+        (p) =>
+          (p.role === "receiver" || p.role === "volunteer") &&
+          p.verificationStatus === "verified"
+      ).length;
 
   return (
     <div className="flex flex-col">

@@ -12,9 +12,10 @@ import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { Modal } from "@/components/ui/Modal";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorBanner } from "@/components/ui/ErrorBanner";
 
 export default function AdminPanelPage() {
-  const { currentUser, profiles, donations, verifyProfile, locale } = useApp();
+  const { currentUser, profiles, donations, error, refreshData, verifyProfile, locale } = useApp();
   const t = getTranslations(locale);
 
   const [statusFilter, setStatusFilter] = useState<DonationStatus | "all">("all");
@@ -49,6 +50,8 @@ export default function AdminPanelPage() {
         <ShieldCheck className="h-6 w-6 text-[#2D5A3D]" />
         <h1 className="text-2xl font-bold">{t.adminPanelTitle}</h1>
       </div>
+
+      {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
 
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">

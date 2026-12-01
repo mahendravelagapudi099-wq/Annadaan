@@ -1,23 +1,17 @@
 -- Hyderabad Seed Data for Annadaan MVP
 -- Areas: Madhapur, Banjara Hills, Secunderabad, Kukatpally, Gachibowli
--- Note: In production Supabase, profiles.id references auth.users(id).
--- Create auth users via Supabase Dashboard or CLI first, then replace UUIDs if needed.
-
--- Example seed donations assuming demo profile UUIDs exist:
--- 11111111-1111-1111-1111-111111111101 -> Sri Sai Function Hall (Madhapur)
--- 11111111-1111-1111-1111-111111111102 -> Jubilee Spice Caterers (Banjara Hills)
--- 22222222-2222-2222-2222-222222222201 -> Ashrayam Shelter (Secunderabad)
--- 22222222-2222-2222-2222-222222222202 -> Sneha Orphanage (Kukatpally)
--- 33333333-3333-3333-3333-333333333301 -> Karthik Reddy (Volunteer, Gachibowli)
+-- Run after 0001_initial_schema.sql and 0002_full_mvp_backend.sql.
+-- Note: profiles.id references auth.users(id). Create matching Auth users or run in local Supabase seed.
 
 insert into public.donations (
-  id, donor_id, event_type, event_name, address, area, lat, lng, contact_person,
+  id, donor_id, donor_org_name, event_type, event_name, address, area, lat, lng, contact_person,
   items, approx_meals, approx_kg, cooked_at, safe_until, packaging_available,
-  freshness_confirmed, status
+  freshness_confirmed, status, claimed_by_name, claimed_by_address, claimed_by_lat, claimed_by_lng
 ) values
 (
   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa1',
   '11111111-1111-1111-1111-111111111101',
+  'Sri Sai Function Hall',
   'wedding',
   'Reddy Wedding Reception Lunch',
   'Plot 42, Hitech City Main Rd, Madhapur',
@@ -32,11 +26,16 @@ insert into public.donations (
   now() + interval '3 hours',
   true,
   true,
-  'posted'
+  'posted',
+  null,
+  null,
+  null,
+  null
 ),
 (
   'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaa2',
   '11111111-1111-1111-1111-111111111102',
+  'Banjara Spice Caterers',
   'corporate',
   'TechPark Annual Summit Dinner',
   'Road No 12, Banjara Hills',
@@ -48,9 +47,13 @@ insert into public.donations (
   75,
   26.25,
   now() - interval '2 hours',
-  now() + interval '2 hours',
+  now() + interval '45 minutes',
   true,
   true,
-  'claimed'
+  'claimed',
+  'Ashrayam Night Shelter',
+  '14-2-88, MG Road, Secunderabad',
+  17.4399,
+  78.4983
 )
 on conflict (id) do nothing;

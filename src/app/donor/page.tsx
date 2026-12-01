@@ -2,13 +2,14 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { PlusCircle, Utensils, Users, RefreshCw } from "lucide-react";
+import { PlusCircle, Utensils, Users } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { getTranslations } from "@/lib/i18n";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { DonationCard } from "@/components/DonationCard";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorBanner } from "@/components/ui/ErrorBanner";
 import { DonationCardSkeleton } from "@/components/ui/Skeleton";
 
 export default function DonorDashboardPage() {
@@ -105,15 +106,7 @@ export default function DonorDashboardPage() {
       </div>
 
       {/* Error State */}
-      {error && (
-        <Card className="text-center space-y-3 border-red-200">
-          <p className="text-sm text-[#991B1B]">{error}</p>
-          <Button variant="secondary" onClick={refreshData}>
-            <RefreshCw className="h-4 w-4" />
-            {t.retry}
-          </Button>
-        </Card>
-      )}
+      {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
 
       {/* List */}
       {loading ? (

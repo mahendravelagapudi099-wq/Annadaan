@@ -13,13 +13,16 @@ import { Button } from "@/components/ui/Button";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { CountdownTimer } from "@/components/ui/CountdownTimer";
 import { EmptyState } from "@/components/ui/EmptyState";
+import { ErrorBanner } from "@/components/ui/ErrorBanner";
+import { DonationCardSkeleton } from "@/components/ui/Skeleton";
 import { PendingVerificationGate } from "@/components/PendingVerificationGate";
 
 export default function VolunteerDashboardPage() {
   const router = useRouter();
-  const { currentUser, donations, acceptPickup, locale } = useApp();
+  const { currentUser, donations, loading, error, refreshData, acceptPickup, locale } = useApp();
   const t = getTranslations(locale);
   const [tab, setTab] = useState<"available" | "mine">("available");
+  const [busyId, setBusyId] = useState<string | null>(null);
 
   if (currentUser && currentUser.verificationStatus !== "verified") {
     return <PendingVerificationGate />;
@@ -38,12 +41,12 @@ export default function VolunteerDashboardPage() {
     <div className="max-w-4xl mx-auto px-4 py-6 space-y-5">
       <div>
         <h1 className="text-2xl font-bold">{t.pickupsTitle}</h1>
-        <p className="text-sm text-[#5F6560] dark:text-gray-400">
+        <p className="text-sm text-[#5F6560] dark:text-[#9CA39D]">
           Claimed donations ready for pickup across Hyderabad
         </p>
       </div>
 
-      <div className="flex gap-2 border-b border-[#E6E3DC] dark:border-gray-800 pb-2">
+      <div className="flex gap-2 border-b border-[#E6E3DC] dark:border-[#2A2D2A] pb-2">
         <button
           type="button"
           onClick={() => setTab("available")}
@@ -51,7 +54,7 @@ export default function VolunteerDashboardPage() {
             tab === "available" ? "bg-[#2D5A3D] text-white" : "text-[#5F6560]"
           }`}
         >
-          Needs Volunteer ({availablePickups.length})
+          {t.needsVolunteer} ({availablePickups.length})
         </button>
         <button
           type="button"
@@ -64,7 +67,14 @@ export default function VolunteerDashboardPage() {
         </button>
       </div>
 
-      {visible.length === 0 ? (
+      {error && <ErrorBanner message={error} retryLabel={t.retry} onRetry={refreshData} />}
+
+      {loading ? (
+        <div className="space-y-3">
+          <DonationCardSkeleton />
+          <DonationCardSkeleton />
+        </div>
+      ) : visible.length === 0 ? (
         <EmptyState
           title={tab === "available" ? "No pickups waiting" : "No pickups accepted yet"}
           description="When an NGO claims food, it appears here for volunteer delivery."
@@ -79,7 +89,7 @@ export default function VolunteerDashboardPage() {
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h2 className="text-base font-bold">{d.eventName}</h2>
-                    <p className="text-xs text-[#5F6560]">
+                    <p className="text-xs text-[#5F6560] tabular-nums">
                       ~{d.approxMeals} meals • {distKm} km from you
                     </p>
                   </div>
@@ -90,15 +100,15 @@ export default function VolunteerDashboardPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-                  <div className="rounded-xl bg-[#FAF8F4] dark:bg-gray-800/60 p-3">
-                    <span className="font-bold text-[#5F6560] block mb-0.5">PICKUP</span>
+                  <div className="rounded-xl bg-[#FAF8F4] dark:bg-[#232523] p-3">
+                    <span className="font-semibold text-[#5F6560] block mb-0.5">PICKUP</span>
                     <span className="flex items-start gap-1">
                       <MapPin className="h-3.5 w-3.5 text-[#2D5A3D] shrink-0 mt-0.5" />
                       {d.address}, {d.area}
                     </span>
                   </div>
-                  <div className="rounded-xl bg-[#EDF3EE]/60 dark:bg-emerald-950/30 p-3">
-                    <span className="font-bold text-[#5F6560] block mb-0.5">DROP-OFF</span>
+                  <div className="rounded-xl bg-[#EDF3EE]/60 dark:bg-[#1C2A21]/60 p-3">
+                    <span className="font-semibold text-[#5F6560] block mb-0.5">DROP-OFF</span>
                     <span>
                       {d.claimedByName} — {d.claimedByAddress || "Hyderabad"}
                     </span>
@@ -109,12 +119,15 @@ export default function VolunteerDashboardPage() {
                   <Button
                     variant="primary"
                     fullWidth
-                    onClick={() => {
-                      const ok = acceptPickup(d.id);
+                    loading={busyId === d.id}
+                    onClick={async () => {
+                      setBusyId(d.id);
+                      const ok = await acceptPickup(d.id);
+                      setBusyId(null);
                       if (ok) router.push(`/volunteer/pickup/${d.id}`);
                     }}
                   >
-                    Accept Pickup
+                    {t.acceptPickup}
                     <ArrowRight className="h-4 w-4" />
                   </Button>
                 ) : (
